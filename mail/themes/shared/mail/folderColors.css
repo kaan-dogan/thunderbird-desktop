@@ -18,3 +18,22 @@
   --folder-color-folder-rss: var(--color-accent-orange);
   --folder-color-warning: var(--color-text-critical);
 }
+
+/* ==== GMAIL SKYLIGHT (fork) ========================================
+   Monochrome folder icons like Gmail. Dark keeps stock. */
+:root {
+  --folder-color-inbox: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-draft: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-sent: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-archive: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-spam: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-trash: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-template: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-newsletter: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-rss: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-outbox: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-folder: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-folder-filter: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-folder-rss: light-dark(#5f6368, var(--color-gray-40));
+  --folder-color-warning: light-dark(#d93025, var(--color-red-40));
+}

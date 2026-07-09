@@ -645,3 +645,30 @@
     }
   }
 }
+
+/* ==== GMAIL SKYLIGHT (fork) ========================================
+   Rows read like Gmail: read rows tinted, unread white and bold
+   (bold is stock), hover lifts with Gmail's row shadow. */
+
+#threadTree[rows="thread-card"] {
+  & .card-layout:not([data-properties~="unread"]) {
+    --tree-card-background: light-dark(#f7f9fc, var(--layout-background-0));
+  }
+
+  & .card-layout .card-container {
+    border-radius: 0;
+    border-bottom: 1px solid light-dark(#f6f6f6, var(--layout-border-0));
+  }
+
+  & .card-layout:not(.selected):hover {
+    --tree-card-background: light-dark(#ffffff, var(--layout-background-1));
+
+    & .card-container {
+      box-shadow:
+        inset 1px 0 0 light-dark(#dadce0, transparent),
+        inset -1px 0 0 light-dark(#dadce0, transparent),
+        0 1px 2px 0 rgba(60, 64, 67, 0.3),
+        0 1px 3px 1px rgba(60, 64, 67, 0.15);
+    }
+  }
+}

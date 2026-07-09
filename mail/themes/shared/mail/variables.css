@@ -411,3 +411,10 @@
     }
   }
 }
+
+/* ==== GMAIL SKYLIGHT (fork) ========================================
+   Selection palette: Gmail blue on light blue. Dark keeps stock. */
+:root {
+  --selected-item-color: light-dark(#d3e3fd, var(--sidebar-highlight-background-color, AccentColor));
+  --selected-item-text-color: light-dark(#0b57d0, var(--sidebar-highlight-text-color, AccentColorText));
+}

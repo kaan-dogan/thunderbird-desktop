@@ -54,3 +54,11 @@
     --layout-border-2: ThreeDShadow;
   }
 }
+
+/* ==== GMAIL SKYLIGHT (fork) ========================================
+   Gmail-inspired light surfaces. Dark mode keeps stock values. */
+:host,
+:root {
+  --layout-background-1: light-dark(#f8fafd, var(--color-gray-80));
+  --layout-background-2: light-dark(#eaf0f7, var(--color-gray-70));
+}

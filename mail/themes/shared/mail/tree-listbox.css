@@ -730,3 +730,15 @@ th.column-dragging {
   opacity: 0.7;
   z-index: 2;
 }
+
+/* ==== GMAIL SKYLIGHT (fork) ========================================
+   Card rows: white surface, light-blue selection, no borders. */
+:root {
+  --tree-card-background: light-dark(#ffffff, var(--layout-background-0));
+  --tree-card-border: light-dark(transparent, var(--layout-border-0));
+  --tree-card-background-current: light-dark(#eaf0f7, color-mix(in srgb, var(--selected-item-color) 15%, var(--tree-card-background)));
+  --tree-card-background-selected: light-dark(#d3e3fd, color-mix(in srgb, var(--selected-item-color) 20%, var(--tree-card-background)));
+  --tree-card-background-selected-current: light-dark(#d3e3fd, color-mix(in srgb, var(--selected-item-color) 25%, var(--tree-card-background)));
+  --tree-card-border-selected: light-dark(transparent, color-mix(in srgb, var(--selected-item-color) 30%, transparent));
+  --tree-card-border-hover: light-dark(#dadce0, color-mix(in srgb, var(--selected-item-color) 70%, transparent));
+}

@@ -698,3 +698,90 @@ conversation-view:not([hidden]) {
   > .account-indicator {
   display: inline-flex;
 }
+
+/* ==== GMAIL SKYLIGHT (fork) ========================================
+   Folder pane: Gmail pill rows, plain-text counts, compose pill.
+   Thread pane: white rounded surface. Light-first; dark keeps stock
+   via the light-dark() tokens above. */
+
+:root {
+  --treeitem-background-hover: light-dark(#eaf0f7, var(--color-gray-60));
+  --folderpane-unread-count-background: light-dark(transparent, var(--color-gray-50));
+  --folderpane-unread-count-text: light-dark(#5f6368, var(--color-white));
+  --folderpane-total-count-background: light-dark(transparent, var(--color-gray-60));
+  --folderpane-total-count-text: light-dark(#5f6368, var(--color-white));
+}
+
+#folderPane {
+  background: light-dark(#f8fafd, var(--layout-background-1));
+}
+
+#folderPaneHeaderBar {
+  background: light-dark(#f8fafd, var(--layout-background-1));
+  border-bottom: none;
+}
+
+/* Compose: Gmail's tonal pill */
+#folderPaneWriteMessage {
+  background: light-dark(#c2e7ff, var(--layout-background-2));
+  color: light-dark(#001d35, var(--layout-color-1));
+  fill: light-dark(#001d35, currentColor);
+  stroke: light-dark(#001d35, currentColor);
+  border: none;
+  border-radius: 16px;
+  font-weight: 500;
+  min-height: 40px;
+  padding-inline: 14px 20px;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.15);
+}
+
+#folderPaneWriteMessage:hover {
+  background: light-dark(#b6e0ff, var(--layout-background-3));
+  box-shadow: 0 2px 6px rgba(60, 64, 67, 0.28);
+}
+
+/* Rows: right-rounded Gmail pills */
+#folderTree li .container {
+  border-radius: 0 18px 18px 0;
+  margin-inline-end: 12px;
+  min-height: 34px;
+}
+
+#folderTree li.selected > .container .name {
+  color: var(--selected-item-text-color);
+  font-weight: 700;
+}
+
+/* Counts: plain small text, blue when selected */
+#folderPane .folder-count-badge {
+  padding: 0;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#folderTree li.selected > .container > .folder-count-badge {
+  background: transparent;
+  color: var(--selected-item-text-color);
+  font-weight: 700;
+}
+
+/* Account root rows: prominent address */
+#folderTree > ul > li > .container .name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--layout-color-1);
+}
+
+/* Thread pane: white rounded card */
+#threadPane {
+  background: light-dark(#ffffff, var(--layout-background-0));
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.03);
+}
+
+#threadPaneHeaderBar {
+  background: light-dark(#ffffff, var(--layout-background-0));
+  border-bottom: 1px solid light-dark(#f1f3f4, var(--layout-border-0));
+}
