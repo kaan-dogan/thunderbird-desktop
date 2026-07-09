@@ -785,3 +785,29 @@ conversation-view:not([hidden]) {
   background: light-dark(#ffffff, var(--layout-background-0));
   border-bottom: 1px solid light-dark(#f1f3f4, var(--layout-border-0));
 }
+
+/* Account rows: colored initial avatars (see folder-tree-row.mjs).
+   The avatar replaces the server icon; the twisty keeps its place
+   via flex order. */
+#folderTree li[data-server-type] > .container > .icon {
+  display: none;
+}
+
+#folderTree li[data-server-type] > .container > .twisty {
+  order: -1;
+}
+
+#folderTree li[data-server-type] > .container::before {
+  content: attr(data-avatar-initial);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--avatar-color, #1a73e8);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  flex: none;
+}

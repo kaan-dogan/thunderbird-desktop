@@ -284,12 +284,42 @@ class FolderTreeRow extends HTMLLIElement {
     this._nameStyle = "server";
     this._serverName = server.prettyName;
     this._setName();
+    this.#setAvatar(server);
     const isCollapsed = this.classList.contains("collapsed");
     if (isCollapsed) {
       this.unreadCount = server.rootFolder.getNumUnread(isCollapsed);
       this.totalCount = server.rootFolder.getTotalMessages(isCollapsed);
     }
     this.setFolderPropertiesFromFolder(server.rootFolder);
+  }
+
+  /**
+   * Give account root rows a colored initial avatar, like the account
+   * switcher in webmail clients. The color is derived from the server key
+   * so it is stable across restarts.
+   *
+   * @param {nsIMsgIncomingServer} server
+   */
+  #setAvatar(server) {
+    const container = this.querySelector(".container");
+    if (!container) {
+      return;
+    }
+    const initial = (server.prettyName || "?").trimStart().charAt(0);
+    container.dataset.avatarInitial = initial.toUpperCase();
+    let hash = 0;
+    for (const ch of server.key) {
+      hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    }
+    const colors = [
+      "#1a73e8",
+      "#188038",
+      "#7b1fa2",
+      "#d93025",
+      "#e37400",
+      "#007b83",
+    ];
+    container.style.setProperty("--avatar-color", colors[hash % colors.length]);
   }
 
   /**
